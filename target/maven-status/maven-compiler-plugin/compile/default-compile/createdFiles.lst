@@ -1,0 +1,4 @@
+com\hellobooks\pages\OnboardingPage.class
+com\hellobooks\pages\LoginPage.class
+com\hellobooks\utils\ScreenshotUtil.class
+com\hellobooks\pages\SignupPage.class
