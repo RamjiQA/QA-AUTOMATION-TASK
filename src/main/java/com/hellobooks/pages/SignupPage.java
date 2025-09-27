@@ -2,22 +2,12 @@ package com.hellobooks.pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
+import org.openqa.selenium.By;
+import java.util.List;
 
-public class SignupPage {
+public class SignupPage extends BasePage {
     @FindBy(id = "terms")
     private WebElement termsCheckbox;
-    public void acceptTerms() {
-        wait.until(ExpectedConditions.elementToBeClickable(termsCheckbox));
-        if (!termsCheckbox.isSelected()) {
-            termsCheckbox.click();
-        }
-    }
-    private WebDriver driver;
-    private WebDriverWait wait;
 
     @FindBy(id = "input_first_name")
     private WebElement firstNameField;
@@ -36,9 +26,18 @@ public class SignupPage {
 
     @FindBy(xpath = "//button[@type='submit']")
     private WebElement signupButton;
+    
+    @FindBy(css = "a[href*='login']")
+    private WebElement loginLink;
+    
+    @FindBy(css = "input[type='tel'], input[autocomplete*='otp'], input[name*='otp']")
+    private WebElement otpField;
+    
+    @FindBy(css = "button[type='submit'], button.verify-otp, button:contains('Verify'), button:contains('Continue')")
+    private WebElement verifyButton;
 
     // Try multiple common error selectors
-    private String[] errorSelectors = new String[] {
+    private final String[] errorSelectors = {
         ".error-message",
         ".MuiFormHelperText-root.Mui-error",
         ".invalid-feedback",
@@ -48,13 +47,54 @@ public class SignupPage {
         ".ant-form-item-explain-error",
         "[role='alert']",
         ".help-block",
-        ".alert-danger"
+        ".alert-danger",
+        ".error"
+    };
+    
+    // OTP field selectors
+    private final String[] otpSelectors = {
+        "input[type='tel']",
+        "input[autocomplete*='otp']",
+        "input[name*='otp']",
+        "#otp",
+        ".otp-input",
+        "input[placeholder*='OTP']",
+        "input[placeholder*='code']"
+    };
+    
+    // Verify button selectors
+    private final String[] verifyButtonSelectors = {
+        "button[type='submit']",
+        "button.verify-otp",
+        "button:contains('Verify')",
+        "button:contains('Continue')",
+        "button:contains('Submit')",
+        ".verify-btn",
+        ".submit-btn"
     };
 
     public SignupPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        PageFactory.initElements(driver, this);
+        super(driver);
+    }
+
+    public void acceptTerms() {
+        if (isElementDisplayed(termsCheckbox)) {
+            if (!termsCheckbox.isSelected()) {
+                safeClick(termsCheckbox);
+            }
+        }
+    }
+    
+    public void uncheckTerms() {
+        if (isElementDisplayed(termsCheckbox)) {
+            if (termsCheckbox.isSelected()) {
+                safeClick(termsCheckbox);
+            }
+        }
+    }
+    
+    public boolean isTermsChecked() {
+        return isElementDisplayed(termsCheckbox) && termsCheckbox.isSelected();
     }
 
     public void fillSignupForm(String firstName, String lastName, String email, String password, String confirmPassword) {
@@ -66,49 +106,154 @@ public class SignupPage {
     }
 
     public void enterFirstName(String firstName) {
-        wait.until(ExpectedConditions.visibilityOf(firstNameField));
-        firstNameField.clear();
-        firstNameField.sendKeys(firstName);
+        safeSendKeys(firstNameField, firstName);
     }
 
     public void enterLastName(String lastName) {
-        wait.until(ExpectedConditions.visibilityOf(lastNameField));
-        lastNameField.clear();
-        lastNameField.sendKeys(lastName);
+        safeSendKeys(lastNameField, lastName);
     }
 
     public void enterEmail(String email) {
-        wait.until(ExpectedConditions.visibilityOf(emailField));
-        emailField.clear();
-        emailField.sendKeys(email);
+        safeSendKeys(emailField, email);
     }
 
     public void enterPassword(String password) {
-        wait.until(ExpectedConditions.visibilityOf(passwordField));
-        passwordField.clear();
-        passwordField.sendKeys(password);
+        safeSendKeys(passwordField, password);
     }
 
     public void enterConfirmPassword(String confirmPassword) {
-        wait.until(ExpectedConditions.visibilityOf(confirmPasswordField));
-        confirmPasswordField.clear();
-        confirmPasswordField.sendKeys(confirmPassword);
+        safeSendKeys(confirmPasswordField, confirmPassword);
     }
 
     public void clickSignup() {
-        wait.until(ExpectedConditions.elementToBeClickable(signupButton));
-        signupButton.click();
+        safeClick(signupButton);
+    }
+    
+    public void clickLoginLink() {
+        if (isElementDisplayed(loginLink)) {
+            safeClick(loginLink);
+        }
+    }
+    
+    public boolean isLoginLinkPresent() {
+        return isElementDisplayed(loginLink);
+    }
+    
+    public void enterOTP(String otp) {
+        WebElement otpElement = findElementByMultipleSelectors(otpSelectors);
+        if (otpElement != null) {
+            safeSendKeys(otpElement, otp);
+        } else {
+            throw new RuntimeException("OTP field not found");
+        }
+    }
+    
+    public void clickVerifyOTP() {
+        WebElement verifyElement = findElementByMultipleSelectors(verifyButtonSelectors);
+        if (verifyElement != null) {
+            safeClick(verifyElement);
+        } else {
+            System.out.println("[WARN] Verify button not found, trying default button");
+            safeClick(verifyButton);
+        }
+    }
+    
+    public boolean isOTPFieldVisible() {
+        try {
+            WebElement otpElement = findElementByMultipleSelectors(otpSelectors);
+            return otpElement != null && isElementDisplayed(otpElement);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+    
+    public boolean isVerifyButtonVisible() {
+        try {
+            WebElement verifyElement = findElementByMultipleSelectors(verifyButtonSelectors);
+            return verifyElement != null && isElementDisplayed(verifyElement);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public String getErrorMessage() {
         for (String selector : errorSelectors) {
             try {
-                WebElement el = driver.findElement(org.openqa.selenium.By.cssSelector(selector));
-                if (el.isDisplayed() && !el.getText().trim().isEmpty()) {
+                WebElement el = driver.findElement(By.cssSelector(selector));
+                if (isElementDisplayed(el) && !el.getText().trim().isEmpty()) {
                     return el.getText().trim();
                 }
             } catch (Exception ignored) {}
         }
         return "";
+    }
+    
+    public boolean isErrorMessageDisplayed() {
+        return !getErrorMessage().isEmpty();
+    }
+    
+    public String getFirstNameFieldValue() {
+        return getElementAttribute(firstNameField, "value");
+    }
+    
+    public String getLastNameFieldValue() {
+        return getElementAttribute(lastNameField, "value");
+    }
+    
+    public String getEmailFieldValue() {
+        return getElementAttribute(emailField, "value");
+    }
+    
+    public String getPasswordFieldType() {
+        return getElementAttribute(passwordField, "type");
+    }
+    
+    public String getConfirmPasswordFieldType() {
+        return getElementAttribute(confirmPasswordField, "type");
+    }
+    
+    public boolean isPasswordFieldMasked() {
+        return "password".equals(getPasswordFieldType());
+    }
+    
+    public boolean isConfirmPasswordFieldMasked() {
+        return "password".equals(getConfirmPasswordFieldType());
+    }
+    
+    public boolean isSignupButtonEnabled() {
+        return isElementEnabled(signupButton);
+    }
+    
+    public void clearAllFields() {
+        clearFirstName();
+        clearLastName();
+        clearEmail();
+        clearPassword();
+        clearConfirmPassword();
+    }
+    
+    public void clearFirstName() {
+        waitForElementToBeVisible(firstNameField);
+        firstNameField.clear();
+    }
+    
+    public void clearLastName() {
+        waitForElementToBeVisible(lastNameField);
+        lastNameField.clear();
+    }
+    
+    public void clearEmail() {
+        waitForElementToBeVisible(emailField);
+        emailField.clear();
+    }
+    
+    public void clearPassword() {
+        waitForElementToBeVisible(passwordField);
+        passwordField.clear();
+    }
+    
+    public void clearConfirmPassword() {
+        waitForElementToBeVisible(confirmPasswordField);
+        confirmPasswordField.clear();
     }
 }

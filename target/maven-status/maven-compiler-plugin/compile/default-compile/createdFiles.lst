@@ -1,4 +1,15 @@
-com\hellobooks\pages\OnboardingPage.class
-com\hellobooks\pages\LoginPage.class
+com\hellobooks\utils\TestDataUtil$XSSPayloads.class
 com\hellobooks\utils\ScreenshotUtil.class
+com\hellobooks\utils\TestDataUtil$OnboardingTestData.class
+com\hellobooks\utils\TestDataUtil.class
+com\hellobooks\utils\TestDataUtil$SQLInjectionPayloads.class
+com\hellobooks\utils\TestDataUtil$LoginTestData.class
+com\hellobooks\pages\OnboardingPage.class
+com\hellobooks\utils\TestDataUtil$ValidData.class
+com\hellobooks\pages\BasePage.class
 com\hellobooks\pages\SignupPage.class
+com\hellobooks\utils\ConfigUtil.class
+com\hellobooks\pages\LoginPage.class
+com\hellobooks\utils\ReportUtil.class
+com\hellobooks\utils\TestDataUtil$SignupTestData.class
+com\hellobooks\utils\TestDataUtil$InvalidData.class

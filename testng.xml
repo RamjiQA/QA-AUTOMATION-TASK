@@ -1,11 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
-<suite name="HelloBooks Test Suite">
-    <test name="Login and Signup Tests">
+<suite name="HelloBooks Comprehensive Test Suite" parallel="methods" thread-count="3">
+    
+    <test name="Smoke Tests" preserve-order="true">
         <classes>
-            <class name="com.hellobooks.tests.LoginTest"/>
-            <class name="com.hellobooks.tests.SignupTest"/>
+            <class name="com.hellobooks.tests.LoginTest">
+                <methods>
+                    <include name="testValidLogin"/>
+                    <include name="testPasswordFieldSecurity"/>
+                </methods>
+            </class>
+            <class name="com.hellobooks.tests.SignupTest">
+                <methods>
+                    <include name="testRegisterOnboardingAndLogin"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <test name="Login Validation Tests" preserve-order="false">
+        <classes>
+            <class name="com.hellobooks.tests.LoginValidationTest"/>
+        </classes>
+    </test>
+    
+    <test name="Signup Validation Tests" preserve-order="false">
+        <classes>
+            <class name="com.hellobooks.tests.SignupValidationTest"/>
+        </classes>
+    </test>
+    
+    <test name="Security Tests" preserve-order="false">
+        <classes>
+            <class name="com.hellobooks.tests.SecurityTest"/>
+        </classes>
+    </test>
+    
+    <test name="Onboarding Tests" preserve-order="true">
+        <classes>
             <class name="com.hellobooks.tests.OnboardingTest"/>
         </classes>
     </test>
+    
+    <test name="Negative Tests" preserve-order="false">
+        <classes>
+            <class name="com.hellobooks.tests.SignupNegativeTest"/>
+        </classes>
+    </test>
+    
 </suite>

@@ -1,0 +1,20 @@
+Defect ID,Title,Severity,Priority,Status,Steps to Reproduce,Actual Result,Expected Result,Environment,Browser,Test Data,Evidence (Screenshot/Video),Assigned To,Date Reported,Date Fixed,Comments
+DEF001,Login button remains disabled after entering valid credentials,High,High,Open,"1. Navigate to login page
+2. Enter valid email: samplemail178@gmail.com
+3. Enter valid password: Sample@123
+4. Observe login button state","Login button remains disabled and user cannot proceed","Login button should be enabled after entering valid credentials","https://dev.hellobooks.ai/login","Chrome 120.0.6099.109","Email: samplemail178@gmail.com, Password: Sample@123","screenshots/DEF001_login_button_disabled.png","TBD","2024-01-15","TBD","Button state validation issue"
+DEF002,Password field not masked on signup page,Medium,Medium,Open,"1. Navigate to signup page
+2. Enter password in password field
+3. Observe password visibility","Password characters are visible in plain text","Password field should be masked (type='password')","https://dev.hellobooks.ai/register","Chrome 120.0.6099.109","Password: Test@123","screenshots/DEF002_password_not_masked.png","TBD","2024-01-15","TBD","Security vulnerability"
+DEF003,Error message not displayed for invalid email format,Medium,Medium,Open,"1. Navigate to signup page
+2. Enter invalid email: test@
+3. Click signup button
+4. Observe error message","No error message is displayed","Error message should be displayed for invalid email format","https://dev.hellobooks.ai/register","Chrome 120.0.6099.109","Email: test@","screenshots/DEF003_no_email_validation.png","TBD","2024-01-15","TBD","Client-side validation missing"
+DEF004,OTP field not visible after signup submission,High,High,Open,"1. Complete signup form with valid data
+2. Click signup button
+3. Wait for OTP field to appear","OTP field is not visible after signup","OTP field should be visible for email verification","https://dev.hellobooks.ai/register","Chrome 120.0.6099.109","Email: qa.automation123@mailinator.com","screenshots/DEF004_otp_field_missing.png","TBD","2024-01-15","TBD","OTP flow not working"
+DEF005,Remember me checkbox not functional,Low,Low,Open,"1. Navigate to login page
+2. Check remember me checkbox
+3. Login with valid credentials
+4. Close and reopen browser
+5. Check if still logged in","User is not remembered after browser restart","User should remain logged in when remember me is checked","https://dev.hellobooks.ai/login","Chrome 120.0.6099.109","Email: samplemail178@gmail.com","screenshots/DEF005_remember_me_not_working.png","TBD","2024-01-15","TBD","Session persistence issue"

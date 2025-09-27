@@ -36,7 +36,7 @@ public class MailinatorUtil {
 
     private static String extractLatestMessageId(String inboxJson) {
         // Look for the first message id in the JSON
-        Pattern p = Pattern.compile("\\\"id\\\":\\\"([^"]+)\\\"");
+        Pattern p = Pattern.compile("\"id\":\"([^\"]+)\"");
         Matcher m = p.matcher(inboxJson);
         if (m.find()) return m.group(1);
         return null;
